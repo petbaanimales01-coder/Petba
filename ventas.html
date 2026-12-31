@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PETBA | Control de ventas</title>
+<link rel="stylesheet" href="css/ventas.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<header><div><div class="brand">PETBA</div><div class="sub">CONTROL DE VENTAS Y PAGOS</div></div><div style="font-size:12px;color:#d5deeb"><span id="userSlot">Panel de administración</span></div></header>
+<main>
+<div class="notice"><b>Sincronizado:</b> los datos se guardan online y se actualizan solos en todos los dispositivos que tengan la sesión iniciada.</div>
+<div class="notice import hidden" id="localImport">Hay movimientos guardados en este navegador de la versión anterior. <button class="primary" id="importBtn" style="margin:8px 0 0;display:block">Subirlos a la base compartida</button></div>
+<section class="cards">
+ <div class="card"><div class="label">Ventas registradas</div><div class="amount" id="salesTotal">$ 0,00</div></div>
+ <div class="card"><div class="label">Pagos recibidos</div><div class="amount green" id="paidTotal">$ 0,00</div></div>
+ <div class="card"><div class="label">Pendiente de cobro</div><div class="amount" id="pendingTotal">$ 0,00</div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="sales">Ventas</button>
+ <button class="tab" data-tab="payments">Pagos</button>
+ <button class="tab" data-tab="history">Historial</button>
+</nav>
+<div class="layout">
+<section class="panel" id="entryPanel">
+ <h2 id="formTitle">Registrar una venta</h2>
+ <form id="entryForm">
+  <label for="description">Descripción</label><input id="description" maxlength="80" placeholder="Ej. Venta mostrador" required>
+  <label for="amount">Importe (ARS)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+  <label for="date">Fecha</label><input id="date" type="date" required>
+  <label for="status">Estado del cobro</label><select id="status"><option value="Pendiente">Pendiente</option><option value="Pagado">Pagado</option></select>
+  <label for="method">Medio de pago</label><select id="method"><option>Mercado Pago</option><option>Efectivo</option><option>Transferencia</option><option>Otro</option></select>
+  <button class="primary" type="submit">Guardar movimiento</button>
+ </form>
+</section>
+<section class="panel">
+ <h2 id="listTitle">Últimas ventas</h2>
+ <div style="overflow-x:auto"><table><thead><tr><th>Fecha</th><th>Detalle</th><th>Importe</th><th>Estado</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+ <div class="empty" id="empty">Todavía no hay movimientos.</div>
+ <button class="secondary" id="export">Exportar CSV</button>
+</section>
+</div>
+<p class="small" style="margin:16px 2px">La conexión automática con Mercado Pago requiere una integración segura configurada por la persona responsable de la cuenta del negocio.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/petba-sync.js"></script>
+<script src="js/ventas.js"></script>
+</body></html>

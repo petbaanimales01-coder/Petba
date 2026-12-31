@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PETBA | Gestión del negocio</title>
+<link rel="stylesheet" href="css/gestion.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<header><div><h1>PETBA</h1><p>Panel de administración · Gastos, ingresos y sueldos</p></div><span style="font-size:12px;color:#d5deeb"><span id="userSlot"></span></span></header>
+<div class="wrap">
+<div class="notice"><b>Sincronizado:</b> los datos se guardan online y se actualizan solos en todos los dispositivos que tengan la sesión iniciada.</div>
+<div class="notice import hidden" id="localImport">Hay datos guardados en este navegador de la versión anterior. <button class="btn primary" id="importBtn" style="display:block;margin-top:8px">Subirlos a la base compartida</button></div>
+<nav>
+<button class="active" data-tab="inicio">Resumen</button><button data-tab="movimientos">Ingresos y gastos</button><button data-tab="sueldos">Sueldos</button><button data-tab="personal">Empleados</button><button data-tab="informes">Informes</button>
+</nav>
+<section id="inicio">
+<div class="cards">
+<div class="card"><small>INGRESOS DEL MES</small><strong class="green" id="kIngresos">$0</strong></div>
+<div class="card"><small>GASTOS DEL MES</small><strong class="red" id="kGastos">$0</strong></div>
+<div class="card"><small>SUELDOS DEL MES</small><strong id="kSueldos">$0</strong></div>
+<div class="card"><small>RESULTADO DEL MES</small><strong id="kBalance">$0</strong></div>
+</div>
+<div class="grid">
+<div class="panel"><h2>Últimos movimientos</h2><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Importe</th></tr></thead><tbody id="recent"></tbody></table></div></div>
+<div class="panel"><h2>Control del dinero</h2><p class="muted">Ingresos menos gastos y sueldos registrados durante el mes actual.</p><h2 id="balanceText">$0</h2><p class="muted" id="balanceHint">Cargá tus movimientos para ver el resultado.</p></div>
+</div>
+</section>
+<section id="movimientos" class="hidden">
+<div class="grid">
+<div class="panel"><h2>Registrar ingreso o gasto</h2>
+<form id="moveForm">
+<label>Tipo</label><select id="mType"><option value="Ingreso">Ingreso / venta</option><option value="Gasto">Gasto</option></select>
+<div class="row"><div><label>Fecha</label><input id="mDate" type="date" required></div><div><label>Importe ($)</label><input id="mAmount" type="number" min="0.01" step="0.01" required></div></div>
+<label>Categoría</label><select id="mCategory"><option>Ventas</option><option>Mercadería</option><option>Alquiler</option><option>Servicios</option><option>Impuestos</option><option>Transporte</option><option>Mantenimiento</option><option>Otros</option></select>
+<label>Descripción</label><input id="mDesc" placeholder="Ej.: venta del día, pago de luz..." required>
+<button class="btn primary" type="submit">Guardar movimiento</button>
+</form></div>
+<div class="panel"><h2>Movimientos registrados</h2><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Importe</th><th></th></tr></thead><tbody id="moves"></tbody></table></div></div>
+</div></section>
+<section id="sueldos" class="hidden">
+<div class="grid">
+<div class="panel"><h2>Registrar pago de sueldo</h2><form id="salaryForm">
+<label>Empleado</label><select id="sEmployee" required></select>
+<div class="row"><div><label>Fecha de pago</label><input id="sDate" type="date" required></div><div><label>Importe ($)</label><input id="sAmount" type="number" min="0.01" step="0.01" required></div></div>
+<label>Período</label><input id="sPeriod" placeholder="Ej.: Noviembre 2026" required>
+<label>Observación</label><input id="sNote" placeholder="Ej.: sueldo mensual, adelanto...">
+<button class="btn primary" type="submit">Guardar sueldo</button>
+</form></div>
+<div class="panel"><h2>Sueldos registrados</h2><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Empleado</th><th>Período</th><th>Importe</th><th></th></tr></thead><tbody id="salaries"></tbody></table></div></div>
+</div></section>
+<section id="personal" class="hidden">
+<div class="grid"><div class="panel"><h2>Agregar empleado</h2><form id="employeeForm"><label>Nombre y apellido</label><input id="eName" required placeholder="Nombre del empleado"><label>Puesto / tarea</label><input id="eRole" placeholder="Ej.: ventas, depósito..."><button class="btn primary">Agregar empleado</button></form></div>
+<div class="panel"><h2>Personal</h2><div class="table-wrap"><table><thead><tr><th>Empleado</th><th>Puesto</th><th></th></tr></thead><tbody id="employees"></tbody></table></div><p class="muted">Podés cargar entre 5 y 10 empleados, o la cantidad que necesites.</p></div></div>
+</section>
+<section id="informes" class="hidden">
+<div class="panel"><h2>Informes y respaldo</h2><p class="muted">Descargá tus registros para compartirlos o guardarlos como respaldo.</p><div class="actions"><button class="btn primary" id="csvBtn">Descargar movimientos CSV</button><button class="btn" id="backupBtn">Descargar copia de seguridad</button><label class="btn" style="display:inline-block">Restaurar copia<input type="file" id="restoreFile" accept="application/json" hidden></label></div><p class="muted">El informe incluye ingresos, gastos, sueldos y empleados. Restaurar una copia reemplaza los datos compartidos, así que usalo con cuidado.</p></div>
+</section>
+<footer>PETBA · Herramienta de control administrativo</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/petba-sync.js"></script>
+<script src="js/gestion.js"></script>
+</body></html>

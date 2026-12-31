@@ -1,0 +1,16 @@
+:root{--navy:#17243a;--blue:#2864d7;--bg:#f3f6fb;--muted:#68758a;--line:#e5eaf2;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--navy)}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:24px;font-weight:800;letter-spacing:2px}.sub{font-size:12px;color:#cbd5e4;margin-top:4px}
+main{max-width:1100px;margin:24px auto;padding:0 16px}.notice{background:#eaf6ee;border:1px solid #bfe3cb;color:#1d5c38;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.45;margin-bottom:18px}
+.notice.import{background:#fff8e7;border-color:#f0d99b;color:#6f5311}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #18243a08}
+.label{font-size:13px;color:var(--muted)}.amount{font-size:27px;font-weight:800;margin-top:9px}.green{color:var(--green)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}.tab,button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.tab{background:#e8edf5;color:#31415a}.tab.active,button.primary{background:var(--blue);color:white}
+.layout{display:grid;grid-template-columns:1fr 1.3fr;gap:14px}.panel h2{font-size:18px;margin:0 0 15px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #d8dfeb;border-radius:9px;font-size:15px;background:white;color:var(--navy)}
+button{margin-top:14px}.secondary{background:#edf1f7;color:#27364d}.danger{background:#fff0f0;color:#a52b2b}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}.hidden{display:none}.small{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:720px){.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}header{padding:18px}.amount{font-size:22px}main{margin:16px auto}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.brand{font-size:21px}}

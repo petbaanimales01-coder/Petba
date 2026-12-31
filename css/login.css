@@ -1,0 +1,9 @@
+#petbaGate{position:fixed;inset:0;background:#14283f;display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999;font-family:Arial,sans-serif}
+#petbaGate .box{background:#fff;border-radius:16px;padding:26px;width:100%;max-width:360px;color:#17243a}
+#petbaGate h1{margin:0 0 4px;font-size:24px;letter-spacing:2px}
+#petbaGate p{margin:0 0 6px;font-size:13px;color:#68758a;line-height:1.5}
+#petbaGate label{display:block;font-size:13px;color:#68758a;margin:12px 0 6px}
+#petbaGate input{width:100%;padding:12px;border:1px solid #d8dfeb;border-radius:9px;font-size:15px;box-sizing:border-box}
+#petbaGate button{width:100%;margin-top:16px;border:0;border-radius:10px;padding:12px;font-weight:700;font-size:15px;background:#2864d7;color:#fff;cursor:pointer}
+#petbaGate .err{color:#c04444;font-size:13px;margin-top:12px;min-height:16px}
+.petba-out{margin-left:8px;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;background:#ffffff22;color:#fff}
